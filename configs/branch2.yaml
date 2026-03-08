@@ -1,0 +1,33 @@
+# Branch 2: Hierarchical Evidence Fusion
+cifar100:
+  dataset:
+    name: cifar100
+    num_fine_classes: 100
+    num_coarse_classes: 20
+    num_labeled: 2500
+    data_root: ./data
+  model:
+    backbone: dual-wrn-28-2
+    depth: 28
+    widen_factor: 2
+    dropout_rate: 0.0
+  fusion:
+    semantic_weight: 0.3
+    coarse_filter_threshold: 0.5
+    evidence_prior: 1.0
+  loss:
+    beta_coarse: 0.5
+    gamma_consistency: 0.1
+    delta_evidence_reg: 0.01
+  knn:
+    k: 7
+    temperature: 0.1
+    feature_bank_size: 50000
+  training:
+    epochs: 300
+    batch_size: 64
+    lr: 0.03
+    weight_decay: 0.001
+    lambda_unsup: 0.5
+    warmup_epochs: 10
+  seed: 42

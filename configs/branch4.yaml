@@ -1,0 +1,23 @@
+# Branch 4: Adaptive Graph Learning
+cifar100:
+  dataset:
+    name: cifar100
+    num_classes: 100
+    num_labeled: 2500
+  adaptive_knn:
+    k_min: 3
+    k_max: 15
+    density_percentile: 0.1
+    temperature: 0.1
+  graph:
+    graph_hidden_dim: 64
+    pruning_threshold: 0.1
+    ema_decay: 0.99
+    propagation_iterations: 3
+  training:
+    epochs: 300
+    batch_size: 64
+    lr: 0.03
+    lambda_unsup: 0.5
+    lambda_graph_reg: 0.01
+  seed: 42

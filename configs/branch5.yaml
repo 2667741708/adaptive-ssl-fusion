@@ -1,0 +1,46 @@
+# Branch 5: Pseudo-Negative Mutual Learning
+cub200:
+  dataset:
+    name: cub200
+    num_classes: 200
+    num_labeled: 1000
+  negative_learning:
+    top_n_negatives: 10
+    negative_confidence_threshold: 0.01
+    negative_loss_weight: 1.0
+    temperature: 1.0
+  uncertainty:
+    n_mc_passes: 10
+    variance_weight: 0.1
+    uncertainty_threshold: 0.5
+    dropout_rate: 0.1
+  training:
+    epochs: 300
+    batch_size: 32
+    lr: 0.01
+    lambda_neg: 0.5
+    lambda_unsup: 1.0
+  seed: 42
+
+cifar100:
+  dataset:
+    name: cifar100
+    num_classes: 100
+    num_labeled: 2500
+  negative_learning:
+    top_n_negatives: 5
+    negative_confidence_threshold: 0.01
+    negative_loss_weight: 0.5
+    temperature: 1.0
+  uncertainty:
+    n_mc_passes: 8
+    variance_weight: 0.1
+    uncertainty_threshold: 0.4
+    dropout_rate: 0.1
+  training:
+    epochs: 300
+    batch_size: 64
+    lr: 0.03
+    lambda_neg: 0.5
+    lambda_unsup: 0.5
+  seed: 42

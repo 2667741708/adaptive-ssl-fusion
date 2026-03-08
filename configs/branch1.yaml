@@ -1,0 +1,66 @@
+# Branch 1: Entropy-Based Dynamic Masking
+# Dataset-specific configurations
+
+# ============ CIFAR-10 ============
+cifar10:
+  dataset:
+    name: cifar10
+    num_classes: 10
+    num_labeled: 250
+    data_root: ./data
+  model:
+    backbone: wrn-28-2
+    depth: 28
+    widen_factor: 2
+    dropout_rate: 0.0
+  fusion:
+    gamma: 2.0
+    weight_mode: exponential
+    ema_momentum: 0.99
+    mask_quantile: 0.85
+    enable_masking: true
+    temperature: 1.0
+  knn:
+    k: 7
+    temperature: 0.1
+    feature_bank_size: 50000
+  training:
+    epochs: 200
+    batch_size: 64
+    lr: 0.03
+    weight_decay: 0.0005
+    lambda_unsup: 1.0
+    warmup_epochs: 5
+  seed: 42
+
+# ============ CIFAR-100 ============
+cifar100:
+  dataset:
+    name: cifar100
+    num_classes: 100
+    num_labeled: 2500
+    data_root: ./data
+  model:
+    backbone: wrn-28-2
+    depth: 28
+    widen_factor: 2
+    dropout_rate: 0.0
+  fusion:
+    gamma: 3.0
+    weight_mode: exponential
+    ema_momentum: 0.995
+    mask_quantile: 0.70
+    enable_masking: true
+    temperature: 0.8
+  knn:
+    k: 5
+    temperature: 0.07
+    feature_bank_size: 50000
+  training:
+    epochs: 300
+    batch_size: 64
+    lr: 0.03
+    weight_decay: 0.001
+    lambda_unsup: 0.5
+    warmup_epochs: 10
+  seed: 42

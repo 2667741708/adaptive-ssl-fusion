@@ -1,0 +1,75 @@
+# Branch 3: PALS Smoothing
+cifar10:
+  dataset:
+    name: cifar10
+    num_classes: 10
+    num_labeled: 250
+  fusion:
+    smoothing_factor: 0.1
+    adaptive_smoothing: true
+    min_smoothing: 0.05
+    max_smoothing: 0.3
+    consistency_weight: 0.5
+    mixup_alpha: 0.75
+    enable_mixup: true
+    confidence_threshold: 0.0
+  consistency:
+    type: kl
+    temperature: 0.5
+  training:
+    epochs: 200
+    batch_size: 64
+    lr: 0.03
+    lambda_unsup: 1.0
+    lambda_consistency: 0.5
+  seed: 42
+
+cifar100:
+  dataset:
+    name: cifar100
+    num_classes: 100
+    num_labeled: 2500
+  fusion:
+    smoothing_factor: 0.3
+    adaptive_smoothing: true
+    min_smoothing: 0.1
+    max_smoothing: 0.5
+    consistency_weight: 1.0
+    mixup_alpha: 0.75
+    enable_mixup: true
+    confidence_threshold: 0.0
+  consistency:
+    type: kl
+    temperature: 0.5
+  training:
+    epochs: 300
+    batch_size: 64
+    lr: 0.03
+    lambda_unsup: 0.5
+    lambda_consistency: 1.0
+  seed: 42
+
+crowdsourced:
+  dataset:
+    name: treeversity
+    num_classes: 50
+    num_labeled: 500
+  fusion:
+    smoothing_factor: 0.5
+    adaptive_smoothing: true
+    min_smoothing: 0.2
+    max_smoothing: 0.6
+    consistency_weight: 2.0
+    mixup_alpha: 1.0
+    enable_mixup: true
+    confidence_threshold: 0.3
+  consistency:
+    type: kl
+    temperature: 0.3
+  training:
+    epochs: 400
+    batch_size: 32
+    lr: 0.01
+    lambda_unsup: 0.3
+    lambda_consistency: 2.0
+  seed: 42
